@@ -1,0 +1,165 @@
+<!-- title: Home: how the game is built -->
+<style>
+body{margin:0}
+a{color:#1d46c4}a:hover{color:#12307f}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+@media (max-width:820px){.grid3,.grid4,.split{grid-template-columns:repeat(1,minmax(0,1fr))}.nav{flex-wrap:wrap}}
+</style>
+<div style="background:#f5f6f3;color:#15181c;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55">
+
+<section class="wrap" style="padding-top:88px;padding-bottom:72px">
+<p style="margin:0 0 20px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#5a6068">{{METHOD}} · a working build log and methodology framework</p>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:60px;line-height:1.05;letter-spacing:-0.02em;max-width:900px">How one person and a team of AI agents are building a space flight game at the studio level</h1>
+<p style="margin:28px 0 0;font-size:21px;line-height:1.5;color:#3a4048;max-width:720px">Here I explain the entire environment and I share the lessons learned through development. This is not a theoretical document, but rather details directly from the project.</p>
+<p style="margin:16px 0 0;font-size:18px;line-height:1.5;color:#3a4048;max-width:720px">I call it {{METHOD}}: {{TAGLINE}}. It works at the studio level, above the IDE, the harness, the rules and the guards. It covers environment setup, agent orchestration (a lead, builders, runners and a reviewer), the guardrails when a written rule fails and the context engineering that ensures you are not relying on your context window alone.</p>
+<div style="display:flex;gap:16px;margin-top:36px;flex-wrap:wrap">
+<a href="system.html" style="display:inline-block;background:#15181c;color:#f5f6f3;text-decoration:none;font-weight:600;font-size:16px;padding:14px 24px;border-radius:6px">See how the system works</a>
+<a href="incidents.html" style="display:inline-block;background:transparent;color:#15181c;text-decoration:none;font-weight:600;font-size:16px;padding:13px 24px;border-radius:6px;border:1px solid #15181c">Read the incident log</a>
+<a href="library.html" style="display:inline-block;background:transparent;color:#15181c;text-decoration:none;font-weight:600;font-size:16px;padding:13px 24px;border-radius:6px;border:1px solid #15181c">Open the library</a>
+</div>
+</section>
+
+<section id="numbers" style="background:#15181c;color:#f5f6f3">
+<div class="wrap" style="padding-top:44px;padding-bottom:44px">
+<div class="grid4">
+<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:40px;line-height:1.1">608</div><div style="font-size:15px;color:#c3c8cf;margin-top:6px">agents run in 8 days</div></div>
+<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:40px;line-height:1.1">4,331</div><div style="font-size:15px;color:#c3c8cf;margin-top:6px">game runs on two machines</div></div>
+<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:40px;line-height:1.1">574</div><div style="font-size:15px;color:#c3c8cf;margin-top:6px">job hand-backs in the week</div></div>
+<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:40px;line-height:1.1">4,595</div><div style="font-size:15px;color:#c3c8cf;margin-top:6px">test cases on the tools alone</div></div>
+</div>
+<p style="margin:28px 0 0;font-family:'JetBrains Mono',monospace;font-size:13px;color:#aab0b8">Window: Tester builds Day 21 to Day 28. The test case count is the self-test on Day 28. All metrics on this site indicate their timeframes and what their source was. <a href="library.html#section-6" style="color:#aab0b8">How they are counted</a></p>
+</div>
+</section>
+
+<section id="special" class="wrap" style="padding-top:80px;padding-bottom:8px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:34px;letter-spacing:-0.01em">Does anything make {{METHOD}} special?</h2>
+<p style="margin:0 0 12px;color:#3a4048;max-width:760px;font-size:18px">Not any single idea. Every part of this is in-use somewhere. This is slightly different, in that I use all of these things simultaneously in conjunction with a single project and, notably, I'm sharing specific lessons learned along with the reasoning behind them.</p>
+<p style="margin:0 0 28px;color:#3a4048;max-width:760px">Public frameworks and rule collections already cover agent roles, workflows and written rules. This method shares that with them and goes further in the realm of validation.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:24px">
+<h3 style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px">A read-only review session</h3>
+<p style="margin:0;font-size:15px;color:#3a4048">A different Review Session analyzes framework changes on-demand and accepts or rejects them along with its reasoning.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:24px">
+<h3 style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px">Scripted tooling for rule enforcement</h3>
+<p style="margin:0;font-size:15px;color:#3a4048">The tools that support the rule enforcement with their statistics.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:24px">
+<h3 style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px">Proof before completion!!</h3>
+<p style="margin:0;font-size:15px;color:#3a4048">Every single job gives a checker 7 key details.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:24px">
+<h3 style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px">Failures</h3>
+<p style="margin:0;font-size:15px;color:#3a4048">Each incident and what it cost and the review's escapes.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:24px">
+<h3 style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px">How things are defined</h3>
+<p style="margin:0;font-size:15px;color:#3a4048">Everything with definitions and sources.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:24px">
+<h3 style="margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px">Human approval!</h3>
+<p style="margin:0;font-size:15px;color:#3a4048">Rules can only change with a human's confirmation.</p>
+</div>
+</div>
+<p style="margin:24px 0 0;color:#3a4048;max-width:760px">In the end, I am not saying that this is the best method - just what works for me. <a href="library/framework/what-makes-it-special.html" style="font-weight:600">Read the full comparison.</a></p>
+</section>
+
+<section class="wrap" style="padding-top:80px;padding-bottom:24px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:34px;letter-spacing:-0.01em">Get into the method</h2>
+<p style="margin:0 0 36px;color:#3a4048;max-width:680px">There are six main sections. I suggest reading The System first and then feel free to deep dive at your leisure. Check the Library for the full site contents.</p>
+<div class="grid3">
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:28px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#5a6068"></div>
+<h3 style="margin:10px 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px">The system</h3>
+<p style="margin:0 0 16px;font-size:16px;color:#3a4048">The operator, a lead session, a separate review session that cannot edit, builders and runners on two machines.</p>
+<a href="system.html" style="font-weight:600;font-size:15px">Job breakdown</a>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:28px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#5a6068"></div>
+<h3 style="margin:10px 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px">Incident log</h3>
+<p style="margin:0 0 16px;font-size:16px;color:#3a4048">What broke, what the impact was, what the miss was and how it was fixed.
+<a></a></p>
+<a href="incidents.html" style="font-weight:600;font-size:15px">Read an incident</a>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:28px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#5a6068"></div>
+<h3 style="margin:10px 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px">Rules and reasons</h3>
+<p style="margin:0 0 16px;font-size:16px;color:#3a4048">The design session lead's rules and the agent rules, each with its reason and whether a tool enforces it.</p>
+<a href="system.html#rules" style="font-weight:600;font-size:15px">Browse the rules</a>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:28px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#5a6068"></div>
+<h3 style="margin:10px 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px">Tools and guards</h3>
+<p style="margin:0 0 16px;font-size:16px;color:#3a4048">The game lock, the run queue, the hand-back checker, the budget clock and what each refuses and how often it fired last week.</p>
+<a href="system.html#guards" style="font-weight:600;font-size:15px">See the guards</a>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:28px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#5a6068"></div>
+<h3 style="margin:10px 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px">Weekly numbers</h3>
+<p style="margin:0 0 16px;font-size:16px;color:#3a4048">The review session's weekly table of clean hand-backs, builds per proven item, machine minutes, agent cost and what got worse.</p>
+<a href="system.html#review" style="font-weight:600;font-size:15px">This week's table</a>
+</div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:28px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#5a6068"></div>
+<h3 style="margin:10px 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px">Templates</h3>
+<p style="margin:0 0 16px;font-size:16px;color:#3a4048">The templates the project works from, "scrubbed." A job brief, a review brief and the instructions of the review.</p>
+<a href="library.html" style="font-weight:600;font-size:15px">Open the templates</a>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:72px;padding-bottom:24px">
+<div class="split">
+<div>
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:34px;letter-spacing:-0.01em">Latest incidents</h2>
+<div style="height:16px"></div>
+<div style="display:flex;flex-direction:column;gap:0;border-top:1px solid #d9dcd5">
+<a href="incident.html" style="display:block;padding:22px 0;border-bottom:1px solid #d9dcd5;text-decoration:none;color:#15181c">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8a4a06">day 28 · tool fix</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;margin-top:6px">A fix was passing its tests but not triggering</div>
+<div style="font-size:15px;color:#3a4048;margin-top:6px">Even after this fix was tested and implemented, the problem happened two more times.</div>
+</a>
+<a href="library/incidents/second-machine-idle.html" style="display:block;padding:22px 0;border-bottom:1px solid #d9dcd5;text-decoration:none;color:#15181c">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8a4a06">day 28 · routing</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;margin-top:6px">The laptop was idle for virtually an entire week due to one sentence</div>
+<div style="font-size:15px;color:#3a4048;margin-top:6px">1,056 of 1,998 idle minutes traced to a phrase copied between 147 subagent job briefs.</div>
+</a>
+<a href="library/incidents/guard-red-43-hours.html" style="display:block;padding:22px 0;border-bottom:1px solid #d9dcd5;text-decoration:none;color:#15181c">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8a4a06">day 28 · guards</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;margin-top:6px">A guard was red for 43 hours and nothing alerted to it</div>
+<div style="font-size:15px;color:#3a4048;margin-top:6px">The limitation was with only one type of job that could trigger it.</div></a>
+</div>
+</div>
+</div>
+<div>
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:34px;letter-spacing:-0.01em">Four principles</h2>
+<p style="margin:0 0 28px;color:#3a4048">The layer outside of the rules. AI generated text section below (as the project LLM outputs):</p>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:20px">
+<li style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#1d46c4;padding-top:3px">1</span><div><strong>Rules kept by a tool hold. Rules kept by a promise do not.</strong><div style="font-size:16px;color:#3a4048;margin-top:4px">Every rule that failed last week was a habit. Every rule a tool enforced held.</div></div></li>
+<li style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#1d46c4;padding-top:3px">2</span><div><strong>The reviewer cannot edit.</strong><div style="font-size:16px;color:#3a4048;margin-top:4px">A separate session reads every tool and rule change the same day and can only agree or object.</div></div></li>
+<li style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#1d46c4;padding-top:3px">3</span><div><strong>Done means seen.</strong><div style="font-size:16px;color:#3a4048;margin-top:4px">A job hands back seven fixed lines, including what was not checked. The checker reads them.</div></div></li>
+<li style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#1d46c4;padding-top:3px">4</span><div><strong>Count the cost per proven item.</strong><div style="font-size:16px;color:#3a4048;margin-top:4px">Builds and machine minutes per thing actually proven: 5.1 builds and 32 minutes last week.</div></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+{{IF:REPO LINK}}
+<section class="wrap" style="padding-top:72px;padding-bottom:80px">
+<div style="background:#e8ecf7;border-radius:8px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+<div style="max-width:640px">
+<h2 style="margin:0 0 10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px">Want to collaborate?</h2>
+<p style="margin:0;color:#3a4048">Every page is a text file in a public repository. Feel free to open an issue if you want to actively collaborate on this.</p>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+{{PENDING:REPO LINK|Open the repository|display:inline-block;background:#1d46c4;color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 22px;border-radius:6px}}
+{{PENDING:DISCUSSIONS LINK|Join the discussion|display:inline-block;color:#15181c;text-decoration:none;font-weight:600;font-size:16px;padding:13px 22px;border-radius:6px;border:1px solid #15181c}}
+</div>
+</div>
+</section>
+{{END}}
+
+</div>

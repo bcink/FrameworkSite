@@ -1,0 +1,343 @@
+{
+ "_note": "The figure ledger. Every number shown on the five designed pages is listed with the source file that holds it, the exact text to find there, its definition and its window. Tools/check_clean.py fails the site if a number on those pages is not here, or if the text is no longer in the source. Dates and clock times in running text are not figures. Sources under Private/raw are private copies of the review session's notes; they are not published and not in the repository. For a private source, the file and the text to find are kept in Private/figure_sources.json under the key page#index, so no date or private name is stored here.",
+ "not_figures": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "404",
+  "4.0"
+ ],
+ "not_figures_note": "Step numbers, list numbers, shelf numbers and the counts of pages in a library row. A real figure below 8 could hide behind these; such figures are checked by eye.",
+ "pages": {
+  "index.html": [
+   {
+    "shown": [
+     "608",
+     "8"
+    ],
+    "source": "Content/numbers/agent-cost-by-model.md",
+    "find": [
+     "608 agent transcripts; total $2847 over 8 UTC days"
+    ],
+    "definition": "Agent transcripts found by the review's token script: one per agent run.",
+    "window": "the 8 UTC days of week four"
+   },
+   {
+    "shown": [
+     "4,331"
+    ],
+    "source": "private",
+    "definition": "Game runs on the desktop plus game runs on the laptop: 3,798 + 533.",
+    "window": "week four, day 21 to day 28 (6.75 days)"
+   },
+   {
+    "shown": [
+     "574"
+    ],
+    "source": "private",
+    "definition": "Job hand-backs recorded in the job records.",
+    "window": "week four, day 21 to day 28 (6.75 days)"
+   },
+   {
+    "shown": [
+     "4,595",
+     "125"
+    ],
+    "source": "private",
+    "definition": "Suites and test cases in the framework's self-test, as its own PASS line printed them.",
+    "window": "one run, day 28 afternoon"
+   },
+   {
+    "shown": [
+     "45"
+    ],
+    "source": "private",
+    "definition": "How long a serve loop waits for the game lock before giving up.",
+    "window": "Day 28, the second stall"
+   },
+   {
+    "shown": [
+     "1,056",
+     "1,998"
+    ],
+    "source": "private",
+    "definition": "Minutes the second machine sat idle while the first had work queued, and the part of them tied to one flag in the brief.",
+    "window": "7 days to day 28"
+   },
+   {
+    "shown": [
+     "147"
+    ],
+    "source": "private",
+    "definition": "Job briefs that carry the flag tying a run to the first machine.",
+    "window": "counted day 28"
+   },
+   {
+    "shown": [
+     "43"
+    ],
+    "source": "private",
+    "definition": "Hours one guard's check was failing before anyone was told.",
+    "window": "week four, day 21 to day 28 (6.75 days)"
+   },
+   {
+    "shown": [
+     "5.1",
+     "6.95"
+    ],
+    "source": "private",
+    "definition": "Builds per proven item. A build is a worktree move whose build inputs changed, plus each agent compile.",
+    "window": "7 days to day 28, against the 7 days before"
+   },
+   {
+    "shown": [
+     "32",
+     "32.0",
+     "32.3"
+    ],
+    "source": "private",
+    "definition": "Machine minutes per proven item: the runner's build hold time plus agent compile seconds plus game time, divided by proven items.",
+    "window": "7 days to day 28, against the 7 days before"
+   },
+   {
+    "shown": [
+     "(none)"
+    ],
+    "source": "private",
+    "definition": "The start and end of the week-four window.",
+    "window": "week four"
+   }
+  ],
+  "system.html": [
+   {
+    "shown": [
+     "17",
+     "72"
+    ],
+    "source": "private",
+    "definition": "Building time is runner build holds plus agent compiles: 635 + 371 = 1,006 minutes, about 17 hours. Game runs are launches of the game by the runners.",
+    "window": "one day, day 26"
+   },
+   {
+    "shown": [
+     "101",
+     "43",
+     "24",
+     "15",
+     "4"
+    ],
+    "source": "private",
+    "definition": "Times each guard refused or ended something, counted from the tools' own logs.",
+    "window": "the 7 days to day 28"
+   },
+   {
+    "shown": [
+     "7"
+    ],
+    "source": "private",
+    "definition": "The window of the guard counts (7 days), and the guards with no firing in it (seven).",
+    "window": "the 7 days to day 28"
+   },
+   {
+    "shown": [
+     "1.5"
+    ],
+    "source": "Content/framework/agent-rules.md",
+    "find": [
+     "The cap is 1.5x"
+    ],
+    "definition": "The budget cap: a job may not run past 1.5 times its minutes.",
+    "window": "rule dated day 3"
+   },
+   {
+    "shown": [
+     "25,000",
+     "33,000"
+    ],
+    "source": "Content/framework/session-roles-and-handoffs.md",
+    "find": [
+     "cap 24,950",
+     "cap 32,940"
+    ],
+    "definition": "The byte caps of the two rulebooks, rounded: 24,950 for the lead's, 32,940 for the agents'.",
+    "window": "as set on day 20"
+   },
+   {
+    "shown": [
+     "71%",
+     "60%"
+    ],
+    "source": "private",
+    "definition": "Done jobs whose recorded evidence is the kind their job type needs, as a share of done jobs.",
+    "window": "week three against week four"
+   },
+   {
+    "shown": [
+     "$630",
+     "$422"
+    ],
+    "source": "private",
+    "definition": "Agent tokens at list prices, per day. The lead's own session is not in it.",
+    "window": "week three against week four"
+   },
+   {
+    "shown": [
+     "64",
+     "150"
+    ],
+    "source": "private",
+    "definition": "Commits to the framework's tools and rules in the week.",
+    "window": "week three against week four"
+   },
+   {
+    "shown": [
+     "5.1",
+     "6.95"
+    ],
+    "source": "private",
+    "definition": "Builds per proven item. A build is a worktree move whose build inputs changed, plus each agent compile.",
+    "window": "7 days to day 28, against the 7 days before"
+   },
+   {
+    "shown": [
+     "32",
+     "32.0",
+     "32.3"
+    ],
+    "source": "private",
+    "definition": "Machine minutes per proven item: the runner's build hold time plus agent compile seconds plus game time, divided by proven items.",
+    "window": "7 days to day 28, against the 7 days before"
+   }
+  ],
+  "incident.html": [
+   {
+    "shown": [
+     "3"
+    ],
+    "source": "private",
+    "definition": "Processes named in the real lock record of the second stall: the loop that asked, the run, and the game.",
+    "window": "Day 28, slot 2"
+   },
+   {
+    "shown": [
+     "2"
+    ],
+    "source": "private",
+    "definition": "Stalls of a game slot waiting on its own leftover lock: slot 1, slot 2.",
+    "window": "Day 28"
+   },
+   {
+    "shown": [
+     "45"
+    ],
+    "source": "private",
+    "definition": "How long a serve loop waits for the game lock before giving up.",
+    "window": "Day 28, the second stall"
+   },
+   {
+    "shown": [
+     "4"
+    ],
+    "source": "private",
+    "definition": "Hours between the review agreeing to the first fix and to the second: 3 h 51 min, shown as 4.",
+    "window": "Day 28"
+   },
+   {
+    "shown": [
+     "(none)"
+    ],
+    "source": "private",
+    "definition": "When the run on slot 2 hit its time limit.",
+    "window": "Day 28"
+   },
+   {
+    "shown": [
+     "(none)"
+    ],
+    "source": "private",
+    "definition": "When slot 2's loop claimed its next request and began to wait on its own lock.",
+    "window": "Day 28"
+   },
+   {
+    "shown": [
+     "(none)"
+    ],
+    "source": "private",
+    "definition": "The review session's entry on reading the real lock record.",
+    "window": "Day 28"
+   },
+   {
+    "shown": [
+     "(none)"
+    ],
+    "source": "private",
+    "definition": "When the slot freed itself and when both slots ran on the second fix.",
+    "window": "Day 28"
+   }
+  ],
+  "library.html": [
+   {
+    "shown": [
+     "69"
+    ],
+    "source": "private",
+    "definition": "Rules in the agent rulebook.",
+    "window": "counted day 28"
+   },
+   {
+    "shown": [
+     "43"
+    ],
+    "source": "private",
+    "definition": "Hours one guard's check was failing before anyone was told.",
+    "window": "week four, day 21 to day 28 (6.75 days)"
+   },
+   {
+    "shown": [
+     "982"
+    ],
+    "source": "private",
+    "definition": "Empty console windows left open by detached helper processes.",
+    "window": "found day 29"
+   },
+   {
+    "shown": [
+     "17",
+     "72"
+    ],
+    "source": "private",
+    "definition": "Building time is runner build holds plus agent compiles: 635 + 371 = 1,006 minutes, about 17 hours. Game runs are launches of the game by the runners.",
+    "window": "one day, day 26"
+   },
+   {
+    "shown": [
+     "27",
+     "2",
+     "21"
+    ],
+    "source": "private",
+    "definition": "A tool's own test cases, against how many real lines it handled correctly when tried on the real file.",
+    "window": "week four"
+   },
+   {
+    "shown": [
+     "125"
+    ],
+    "source": "private",
+    "definition": "Suites in the framework's self-test.",
+    "window": "one run, day 28 afternoon"
+   }
+  ],
+  "diagrams.html": []
+ }
+}

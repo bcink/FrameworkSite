@@ -1,0 +1,19 @@
+{
+ "_note": "Site settings. A link that is not set is left off the pages, along with any block that depends on it.",
+ "site_name": "The Bearly Method",
+ "tagline": "a verification-centric method to run many AI agents on one large project",
+ "site_url": "https://bearlyaerospace.com/method/",
+ "licence": "CC BY 4.0",
+ "day_note": "Day numbers on this site are counted from the game's first tester release build.",
+ "links": {
+  "REPO LINK": "https://github.com/bcink/FrameworkSite",
+  "DISCUSSIONS LINK": "",
+  "GAME SITE LINK": "https://www.bearlyaerospace.com",
+  "COMMIT LINK": "",
+  "SUPPORT LINK": "https://buymeacoffee.com/bcink"
+ },
+ "method_name": "The Bearly Method",
+ "description": "The Bearly Method: studio-level agent orchestration for one large project, with guardrails that enforce the rules and context engineering that keeps long sessions on track.",
+ "footer_game": "Bearly Aerospace, a space flight and construction game.",
+ "footer_free": ""
+}

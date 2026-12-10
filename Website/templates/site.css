@@ -1,0 +1,62 @@
+/* Shared styles: ground #f5f6f3, ink #15181c, accent #1d46c4,
+   amber #8a4a06, Inter / Space Grotesk / JetBrains Mono, 1120px column. */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f5f6f3;color:#15181c;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:#1d46c4}
+a:hover{color:#12307f}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.site-head{border-bottom:1px solid #d9dcd5;background:#f5f6f3}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.site-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#15181c;text-decoration:none}
+.method{font-family:'JetBrains Mono',monospace;font-size:13px;color:#5a6068;margin-right:auto}
+.nav{display:flex;gap:24px;font-size:15px;font-weight:500;flex-wrap:wrap}
+.nav a{color:#15181c;text-decoration:none;padding:12px 0}
+.nav a.on{color:#1d46c4}
+.site-foot{border-top:1px solid #d9dcd5}
+.site-foot .wrap{padding-top:36px;padding-bottom:48px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:15px;color:#3a4048}
+.pending{cursor:default}
+.pending-note{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8a4a06;white-space:nowrap}
+.tag{font-family:'JetBrains Mono',monospace;font-size:12px;white-space:nowrap;color:#3a4048}
+.new{color:#8a4a06}
+
+/* library rows */
+.row .towrite{color:#3a4048;font-weight:500}
+.sub{display:flex;flex-direction:column;gap:6px;padding:0 0 12px 16px;font-size:15px}
+.sub a{text-decoration:none}
+
+/* one cleaned document */
+.doc-wrap{padding-top:48px;padding-bottom:80px}
+.crumb{font-family:'JetBrains Mono',monospace;font-size:13px;color:#5a6068;margin:0 0 16px}
+.crumb a{color:#5a6068}
+.doc-title{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;line-height:1.1;letter-spacing:-0.02em;max-width:900px}
+.srcbox{margin:28px 0 8px;background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:18px 22px;font-size:14px;color:#3a4048;max-width:860px}
+.srcbox dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 18px}
+.srcbox dt{font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.05em;color:#5a6068;padding-top:2px}
+.srcbox dd{margin:0}
+.doc{max-width:860px;font-size:17px;line-height:1.65;overflow-wrap:anywhere}
+.doc h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;line-height:1.15;margin:44px 0 14px}
+.doc h2{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;line-height:1.2;margin:44px 0 12px}
+.doc h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin:32px 0 10px}
+.doc h4,.doc h5{font-size:17px;font-weight:600;margin:24px 0 8px}
+.doc p{margin:0 0 16px}
+.doc ul,.doc ol{margin:0 0 16px;padding-left:24px}
+.doc li{margin:0 0 8px}
+.doc li>ul,.doc li>ol{margin-top:8px}
+.doc code{font-family:'JetBrains Mono',monospace;font-size:0.86em;background:#e9ebe6;border-radius:4px;padding:1px 5px}
+.doc pre{background:#15181c;color:#e6e9ee;border-radius:8px;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.7;overflow-x:auto;margin:0 0 20px;white-space:pre}
+.doc pre code{background:none;padding:0;font-size:inherit;color:inherit}
+.doc pre.mermaid{background:#ffffff;color:#15181c;border:1px solid #d9dcd5;font-family:Inter,system-ui,sans-serif}
+.doc blockquote{margin:0 0 16px;padding:4px 0 4px 18px;border-left:3px solid #d9dcd5;color:#3a4048}
+.doc hr{border:0;border-top:1px solid #d9dcd5;margin:36px 0}
+.tbox{overflow-x:auto;margin:0 0 20px}
+.doc table{border-collapse:collapse;font-size:15px;min-width:100%}
+.doc th{text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid #15181c;font-size:13px;text-transform:uppercase;letter-spacing:0.04em;color:#3a4048;vertical-align:bottom}
+.doc td{padding:10px 12px;border-bottom:1px solid #d9dcd5;vertical-align:top;overflow-wrap:normal}
+.mark{font-family:'JetBrains Mono',monospace;font-size:0.82em;color:#8a4a06;background:#fbf1e2;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.diagram-scroll{overflow-x:auto}
+@media (max-width:820px){.doc-title{font-size:32px}.srcbox dl{grid-template-columns:1fr}}
+.inc-lede{font-size:19px;color:#3a4048;max-width:760px;margin:16px 0 28px}
+.inc-card{display:block;background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:22px 24px;margin:0 0 14px;max-width:900px;text-decoration:none;color:#15181c}
+.inc-card:hover{border-color:#1d46c4}
+.inc-card h2{margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;line-height:1.25}
+.inc-card p{margin:0;font-size:16px;line-height:1.55;color:#3a4048}

@@ -1,0 +1,99 @@
+<!-- title: Incident: a fix that passed its tests and could never fire -->
+<style>
+body{margin:0}
+a{color:#1d46c4}a:hover{color:#12307f}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.layout{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.main{flex:999 1 560px;min-width:0;max-width:720px}
+.side{flex:1 1 260px;max-width:320px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.grid3{grid-template-columns:repeat(1,minmax(0,1fr))}.side{max-width:none}.nav{flex-wrap:wrap}}
+</style>
+<div style="background:#f5f6f3;color:#15181c;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.6">
+
+<div class="wrap" style="padding-top:56px;padding-bottom:80px">
+<p style="margin:0 0 16px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.04em;color:#8a4a06">INCIDENT · DAY 28 · TOOL FIX · RUN QUEUE</p>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:50px;line-height:1.08;letter-spacing:-0.02em;max-width:860px">A fix passed all tests but couldn't run</h1>
+<p style="margin:22px 0 0;font-size:21px;color:#3a4048;max-width:760px">A lock was being held closed without a valid purpose. Even after this fix was tested and implemented, the problem happened two more times.</p>
+
+<div class="grid3" style="margin-top:40px;max-width:860px">
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:20px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:32px;line-height:1.1">2 stalls</div><div style="font-size:15px;color:#3a4048;margin-top:6px">Up to 45 minutes each - One on each of the two game slots!</div></div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:20px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:32px;line-height:1.1">3 processes</div><div style="font-size:15px;color:#3a4048;margin-top:6px">The loop, run and game, named in a lock record. The first fix was not tried.</div></div>
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:20px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:32px;line-height:1.1">4 hours wasted</div><div style="font-size:15px;color:#3a4048;margin-top:6px">between the review agreeing to the broken fix and then agreeing to the one that worked</div></div>
+</div>
+
+<div class="layout" style="margin-top:56px">
+<main class="main">
+
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px">What happened</h2>
+<p style="margin:0 0 16px">Loops are gatekeepers by handling game runs and locks.</p>
+<p style="margin:0 0 16px">When a run reaches its time limit, the loop is forcefully ended from outside. The game closes but the run doesn't ever get the chance to release its lock. The loop then takes its next request for the same job and waits for the lock. This causes a loop where it waits on itself.</p>
+<p style="margin:0 0 36px">The idle slot waits 45 minutes until giving up.</p>
+
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px">Fix 1</h2>
+<p style="margin:0 0 16px">Before a loop asks for the lock, it checks whether the lock is its own leftover and releases it. It left the lock alone when "a recorded process is still alive".</p>
+<p style="margin:0 0 36px">All of the tests passed the confirmation of the Review Session.</p>
+
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px">Why it didn't trigger</h2>
+<p style="margin:0 0 16px">A lock record names three processes: the loop/baby agent that asked, the run and the game. The loop stays alive even if the run and game are gone in a leftover. This is how the loop is designed.</p>
+<p style="margin:0 0 16px">So a recorded "process is still alive" was in-fact true. It was designed this way...</p>
+<div style="background:#fbf1e2;border-radius:8px;padding:24px;margin:0 0 36px">
+<p style="margin:0;font-weight:600">The tests used a made-up record when every process was gone.</p>
+<p style="margin:8px 0 0;font-size:17px;color:#3a4048">One test actually built the real shape... a live loop with nothing else behind it and asserted that the lock is left alone. What ended up happening is that the test gave the incorrect result as its final answer.</p>
+</div>
+
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px">Finding it</h2>
+<p style="margin:0 0 16px">When the second stall happened, the lead's command to clear the lock by hand was refused by the permission check and I was not around. The Lead Design Session told the Vault Review Session.</p>
+<p style="margin:0 0 36px">The review session pulled up the actual record for the stuck lock (this was only one command) and the live loop was named right in it. Once the wait ran out, the slot was free again.</p>
+
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px">Fix 2</h2>
+<p style="margin:0 0 16px">A lock becomes leftover if there is nothing depending on it beyond the loop itself. If the process list cannot be read, that means nothing and the lock is left. </p>
+<p style="margin:0 0 16px">This time the Review Session asked for "test cases built from the two real records, and for proof that putting the old check back makes them fail." Before agreeing, the Review Session ran the new check against both live locks and said "release" for the stuck one and "leave alone" for a render in progress. </p>
+<p style="margin:0 0 36px">There was still a gap! Later that same afternoon, it released a lock that the lead took by hand. A lock taken by hand doesn't have a live process behind it either so it looked the same. All good in the end and it's now documented.</p>
+
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px">Learn to Rules</h2>
+<ul style="margin:0 0 16px;padding-left:22px;display:flex;flex-direction:column;gap:10px">
+<li><strong>All fixes for stalls are tested on the real project files before it can be accepted.</strong></li>
+<li><strong>Any made up slop that gets put into a test can lead to a passing test.</strong> Tool tests now carry at least one case copied from a real, existing file.</li>
+<li><strong>Rejections are still important and provide valuable statistics.</strong> Thanks only in-part to the command rejection, the robot figured it out pretty quickly afterwards.</li>
+</ul>
+
+</main>
+
+<aside class="side">
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:24px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:#5a6068;margin-bottom:14px">Timeline, from the first agreement</div>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
+<div style="display:flex;gap:14px"><span style="font-family:'JetBrains Mono',monospace;color:#5a6068;white-space:nowrap">start</span><span>Review session agrees to the first fix, on reading only.</span></div>
+<div style="display:flex;gap:14px"><span style="font-family:'JetBrains Mono',monospace;color:#5a6068;white-space:nowrap">+1h 43m</span><span>Slot 1 stalls on its own lock. Cleared by hand.</span></div>
+<div style="display:flex;gap:14px"><span style="font-family:'JetBrains Mono',monospace;color:#5a6068;white-space:nowrap">+3h 02m</span><span>A run on slot 2 hits its time limit.</span></div>
+<div style="display:flex;gap:14px"><span style="font-family:'JetBrains Mono',monospace;color:#5a6068;white-space:nowrap">+3h 08m</span><span>Slot 2 starts waiting on itself.</span></div>
+<div style="display:flex;gap:14px"><span style="font-family:'JetBrains Mono',monospace;color:#5a6068;white-space:nowrap">+3h 32m</span><span>Review session reads the real record and finds the cause.</span></div>
+<div style="display:flex;gap:14px"><span style="font-family:'JetBrains Mono',monospace;color:#5a6068;white-space:nowrap">+3h 51m</span><span>Second fix agreed, checked against the real records.</span></div>
+<div style="display:flex;gap:14px"><span style="font-family:'JetBrains Mono',monospace;color:#5a6068;white-space:nowrap">+3h 53m</span><span>Slot 2 frees itself when the wait ends.</span></div>
+<div style="display:flex;gap:14px"><span style="font-family:'JetBrains Mono',monospace;color:#5a6068;white-space:nowrap">+3h 58m</span><span>Both slots running on the second fix.</span></div>
+</div>
+</div>
+
+<div style="background:#ffffff;border:1px solid #d9dcd5;border-radius:8px;padding:24px;margin-top:20px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:#5a6068;margin-bottom:14px">Linked</div>
+<div style="display:flex;flex-direction:column;font-size:15px">
+<a href="system.html#guards" style="padding:10px 0">Tool: the game lock</a>
+<a href="system.html#rules" style="padding:10px 0">Rule: real-record test cases</a>
+{{PENDING:COMMIT LINK|The two commits|padding:10px 0}}
+{{PENDING:DISCUSSIONS LINK|Discuss this incident|padding:10px 0}}
+</div>
+</div>
+
+{{IF:REPO LINK}}
+<div style="background:#e8ecf7;border-radius:8px;padding:24px;margin-top:20px">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px">Have you seen this in your environment?</div>
+<p style="margin:8px 0 14px;font-size:15px;color:#3a4048">Share the details! I welcome recommendations!</p>
+{{PENDING:REPO LINK|Open an issue|display:inline-block;background:#1d46c4;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:6px}}
+</div>
+{{END}}
+</aside>
+</div>
+</div>
+
+</div>

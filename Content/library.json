@@ -1,0 +1,343 @@
+{
+ "_note": "The library page is built from this file. status is 'exists' (has a page) or 'to write' (listed, no page). docs are Content paths without .md; href is one of the five designed pages.",
+ "shelves": [
+  {
+   "kicker": "Section 1",
+   "title": "The AI OS: the vault every session starts from",
+   "blurb": "The overarching operating design that is on-top of any single project. It defines how a session orients itself to the working environment, including where things are and what it should not do.",
+   "rows": [
+    {
+     "title": "Operating design: how a session starts and what it reads",
+     "status": "exists",
+     "docs": [
+      "ai-os/operating-design"
+     ]
+    },
+    {
+     "title": "The four maps: vault, projects, skills, tools",
+     "status": "exists",
+     "docs": [
+      "ai-os/four-maps"
+     ]
+    },
+    {
+     "title": "Skills: new project, close-out, deploy, file map",
+     "status": "exists",
+     "docs": [
+      "ai-os/skills"
+     ]
+    },
+    {
+     "title": "Hooks (gates before every single tool call)",
+     "status": "exists",
+     "docs": [
+      "ai-os/hooks"
+     ]
+    },
+    {
+     "title": "Memory and what does or doesn't get kept between sessions",
+     "status": "exists",
+     "docs": [
+      "ai-os/memory"
+     ]
+    },
+    {
+     "title": "Operator rules and how I want the models to talk to me",
+     "status": "exists",
+     "docs": [
+      "ai-os/operator-rules"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Section 2",
+   "title": "The project framework",
+   "blurb": "The project's working layer - a Design Lead Session, builders and runners on two machines and a Vault Review Session.",
+   "rows": [
+    {
+     "title": "Why is the Bearly Method special at all?",
+     "status": "exists",
+     "docs": [
+      "framework/what-makes-it-special"
+     ]
+    },
+    {
+     "title": "The system in one page",
+     "status": "exists",
+     "href": "system.html"
+    },
+    {
+     "title": "The lead's rulebook, with reasons",
+     "status": "exists",
+     "docs": [
+      "framework/lead-rulebook"
+     ]
+    },
+    {
+     "title": "The agent rules (69 rules)",
+     "status": "exists",
+     "docs": [
+      "framework/agent-rules"
+     ]
+    },
+    {
+     "title": "Lead operations: the step by step",
+     "status": "exists",
+     "docs": [
+      "framework/lead-operations"
+     ]
+    },
+    {
+     "title": "Test tags: how each kind of job proves itself",
+     "status": "exists",
+     "docs": [
+      "framework/test-tags"
+     ]
+    },
+    {
+     "title": "Decisions and my dated quotes",
+     "status": "exists",
+     "docs": [
+      "framework/decisions"
+     ]
+    },
+    {
+     "title": "Session roles and handoffs between sessions",
+     "status": "exists",
+     "docs": [
+      "framework/session-roles-and-handoffs"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Section 3",
+   "title": "Diagrams and flows",
+   "blurb": "The actual workflow diagrams, generated from the project's architecture.",
+   "rows": [
+    {
+     "title": "Who talks to whom: the whole system",
+     "status": "exists",
+     "href": "diagrams.html"
+    },
+    {
+     "title": "The life of a job, brief to seen",
+     "status": "exists",
+     "href": "system.html#job"
+    },
+    {
+     "title": "How a run is routed between two machines",
+     "status": "exists",
+     "docs": [
+      "diagrams/run-routing"
+     ]
+    },
+    {
+     "title": "The lock: who may launch the game, and when",
+     "status": "exists",
+     "docs": [
+      "diagrams/lock-flow"
+     ]
+    },
+    {
+     "title": "Rule changes",
+     "status": "exists",
+     "docs": [
+      "diagrams/rule-change"
+     ]
+    },
+    {
+     "title": "The review loop: same-day verdicts and the weekly review",
+     "status": "exists",
+     "docs": [
+      "diagrams/review-loop"
+     ]
+    },
+    {
+     "title": "The session start: what gets read, in what order",
+     "status": "exists",
+     "docs": [
+      "diagrams/session-start"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Section 4",
+   "title": "The incident log",
+   "blurb": "One page per incident with what broke, the cost, why it wasn't spotted and what was done about it.",
+   "rows": [
+    {
+     "title": "A fix that passed its tests and could never fire",
+     "status": "exists",
+     "href": "incident.html",
+     "blurb": "A game slot kept waiting on a lock that nobody held any more. The fix was tested, reviewed and shipped, and the same stall happened twice that afternoon."
+    },
+    {
+     "title": "The second machine sat idle for a week",
+     "status": "exists",
+     "docs": [
+      "incidents/second-machine-idle"
+     ]
+    },
+    {
+     "title": "A guard was red for 43 hours without anybody noticing",
+     "status": "exists",
+     "docs": [
+      "incidents/guard-red-43-hours"
+     ]
+    },
+    {
+     "title": "A single start flag caused 982 empty windows",
+     "status": "exists",
+     "docs": [
+      "incidents/empty-windows"
+     ]
+    },
+    {
+     "title": "17 machine hours of building for 72 game runs",
+     "status": "exists",
+     "docs": [
+      "incidents/building-for-72-runs"
+     ]
+    },
+    {
+     "title": "A tool that passed 27 tests but was right for only 2 of 21 real lines",
+     "status": "exists",
+     "docs": [
+      "incidents/tests-passed-tool-wrong"
+     ]
+    },
+    {
+     "title": "A data loss that took six hours to tell me",
+     "status": "exists",
+     "docs": [
+      "incidents/data-loss-six-hours"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Section 5",
+   "title": "Tools and guards",
+   "blurb": "What each tool does, what it refuses, and how often it fired. Described, not published as source.",
+   "rows": [
+    {
+     "title": "Guards and their weekly counts",
+     "status": "exists",
+     "href": "system.html#guards"
+    },
+    {
+     "title": "The game lock and the performance hold",
+     "status": "exists",
+     "docs": [
+      "tools/game-lock"
+     ]
+    },
+    {
+     "title": "The run queue and the serve loops",
+     "status": "exists",
+     "docs": [
+      "tools/run-queue"
+     ]
+    },
+    {
+     "title": "The hand-back checker",
+     "status": "exists",
+     "docs": [
+      "tools/handback-checker"
+     ]
+    },
+    {
+     "title": "The budget clock and the attempt gate",
+     "status": "exists",
+     "docs": [
+      "tools/budget-and-attempts"
+     ]
+    },
+    {
+     "title": "The self-test: 125 suites and costs",
+     "status": "exists",
+     "docs": [
+      "tools/self-test"
+     ]
+    },
+    {
+     "title": "The morning report and the health check",
+     "status": "exists",
+     "docs": [
+      "tools/morning-report-and-health"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "Section 6",
+   "title": "Numbers",
+   "blurb": "The measures the review tracks every week, each with its definition and its window.",
+   "rows": [
+    {
+     "title": "This week against last week",
+     "status": "exists",
+     "href": "system.html#review"
+    },
+    {
+     "title": "Builds and machine minutes per proven item, by day",
+     "status": "exists",
+     "docs": [
+      "numbers/per-proven-item-by-day"
+     ]
+    },
+    {
+     "title": "Agent cost by model, by week",
+     "status": "exists",
+     "docs": [
+      "numbers/agent-cost-by-model"
+     ]
+    },
+    {
+     "title": "How each number is counted",
+     "status": "exists",
+     "docs": [
+      "numbers/how-each-number-is-counted"
+     ]
+    }
+   ]
+  },
+  {
+   "kicker": "TAKE IT WITH YOU",
+   "title": "Templates",
+   "blurb": "The templates the project works from, cleaned.",
+   "take_with_you": true,
+   "rows": [
+    {
+     "title": "Job brief template",
+     "status": "exists",
+     "docs": [
+      "templates/job-brief-template"
+     ]
+    },
+    {
+     "title": "Review brief template",
+     "status": "exists",
+     "docs": [
+      "templates/review-brief-template"
+     ]
+    },
+    {
+     "title": "The seven-line hand-back",
+     "status": "exists",
+     "href": "system.html#handback"
+    },
+    {
+     "title": "Reviewer role: the standing instructions",
+     "status": "exists",
+     "docs": [
+      "templates/reviewer-role"
+     ]
+    }
+   ]
+  }
+ ]
+}

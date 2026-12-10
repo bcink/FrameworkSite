@@ -1,0 +1,12 @@
+#!/bin/sh
+# Guard: the cleaning checker must pass over every tracked file before a push.
+# Switched on in a clone with: git config core.hooksPath Tools/hooks
+root="$(git rev-parse --show-toplevel)" || exit 1
+py=python
+command -v python >/dev/null 2>&1 || py=python3
+if ! "$py" "$root/Tools/check_clean.py" --tracked > "$root/.git/check_clean.last" 2>&1; then
+    tail -n 40 "$root/.git/check_clean.last"
+    echo "push refused: the cleaning checker found something. Fix it; do not skip this hook."
+    exit 1
+fi
+exit 0
