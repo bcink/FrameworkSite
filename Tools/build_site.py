@@ -292,7 +292,6 @@ def shell(title, body, active, depth=0, extra_head="", mermaid=False, page=""):
 <footer class="site-foot"><div class="wrap">
 <div style="max-width:560px"><strong style="color:#15181c">{esc(CFG.get('method_name', ''))}:</strong> <span{ed('cfg|tagline')}>{esc(CFG.get('tagline', ''))}</span>.<br><strong style="color:#15181c">The game this builds:</strong> <span{ed('cfg|footer_game')}>{esc(CFG.get('footer_game', ''))}</span> {game}</div>
 <div><span{ed('cfg|footer_free')}>{esc(CFG.get('footer_free', ''))}</span> {esc(CFG['licence'])}<br><span{ed('cfg|day_note')}>{esc(CFG.get('day_note', ''))}</span></div>
-<div style="flex-basis:100%">The info here was a lot of work and so is what it came from.<br>If any of this was helpful to you, you can <a href="https://buymeacoffee.com/bcink">buy me a coffee</a>.</div>
 </div></footer>
 {script}</body>
 </html>
